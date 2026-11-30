@@ -36,6 +36,16 @@ connect
     # Load serials from a JSON file
     pytermite connect --serials-file ./config/serials.json
 
+list-audio-devices
+~~~~~~~~~~~~~~~~~~
+.. code-block:: bash
+
+    # List all audio devices with their sounddevice index
+    pytermite list-audio-devices
+
+    # Only show output devices (usable with `generate-timecode --device`)
+    pytermite list-audio-devices --kind output
+
 disconnect
 ~~~~~~~~~~
 .. code-block:: bash

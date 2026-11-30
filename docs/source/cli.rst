@@ -12,6 +12,7 @@ Features
 - Shell completion for bash, zsh and fish (``pytermite completion <shell>``)
 - Scan for connected GoPros via USB/mdns
 - Connect/disconnect and start/stop recording
+- List available audio devices (``pytermite list-audio-devices``)
 
 
 .. toctree::

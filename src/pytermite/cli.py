@@ -849,6 +849,59 @@ def record(
 
 
 @cli.command()
+@click.option(
+    "--kind",
+    type=click.Choice(["all", "input", "output"]),
+    default="all",
+    show_default=True,
+    help="Only show input or output devices.",
+)
+def list_audio_devices(kind: str) -> None:
+    """
+    List available audio devices.
+
+    The printed index can be passed to ``generate-timecode --device``.
+
+    Parameters
+    ----------
+    kind : str
+        Restrict the listing to ``input`` or ``output`` devices.
+    """
+    log = logger.bind(command="list_audio_devices")
+    try:
+        devices = sounddevice.query_devices()
+        default_in, default_out = sounddevice.default.device
+    except sounddevice.PortAudioError as e:
+        log.error(f"Could not query audio devices: {e}")
+        return
+
+    rows = []
+    for device in devices:
+        n_in = device["max_input_channels"]
+        n_out = device["max_output_channels"]
+        if (kind == "input" and n_in == 0) or (kind == "output" and n_out == 0):
+            continue
+        index = device["index"]
+        default = ",".join(
+            name
+            for name, default_index in (("in", default_in), ("out", default_out))
+            if index == default_index
+        )
+        rows.append(
+            [index, device["name"], n_in, n_out, device["default_samplerate"], default]
+        )
+    if not rows:
+        print("No audio devices found.")
+        return
+    print(
+        tabulate(
+            rows,
+            headers=["Index", "Name", "In", "Out", "Sample rate", "Default"],
+        )
+    )
+
+
+@cli.command()
 @click.option("--device", default=None, type=int)
 @click.option("--fps", default=50, type=int)
 @click.option("--sample_rate", default=48000, type=int)
