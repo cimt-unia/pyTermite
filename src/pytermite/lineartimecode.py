@@ -288,7 +288,7 @@ class LTCGenerator:
         outdata[:, 0] = samples
         if timecode is not None:
             latency = time.outputBufferDacTime - time.currentTime
-            if not 0.0 <= latency < 0.5:   # some backends report 0 or garbage
+            if not 0.0 <= latency < 0.5:  # some backends report 0 or garbage
                 latency = 0.0
             self.outlet.push_sample([timecode], now + latency)
 
