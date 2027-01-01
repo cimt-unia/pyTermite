@@ -49,13 +49,13 @@ jobs:
       url: https://pypi.org/p/pyTermite
     steps:
       - name: Collect built artifacts
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: Packages
           path: ./dist
 
       - name: Publish Python distribution to Test PyPI
-        uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
         with:
           # repository-url: https://test.pypi.org/legacy/
           print-hash: true
@@ -72,7 +72,7 @@ jobs:
       contents: write
     steps:
       - name: Collect built artifacts
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: Packages
           path: ./dist
@@ -93,7 +93,7 @@ jobs:
           done
 
       - name: Collect changelog for release
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: Changes
 
